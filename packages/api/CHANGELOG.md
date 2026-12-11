@@ -10,6 +10,22 @@ Released via `.github/workflows/deploy-api.yml` (rsync to VPS, atomic symlink-fl
 
 ## [Unreleased]
 
+## [0.1.61] - 2026-12-11
+
+PATCH: maintainer-ruled phrase splits for 26 more John verses.
+
+### Bundled algorithm contract
+
+* `verse-vault-core@0.16.0`: unchanged.
+* `verse-vault-wasm@0.13.0`: unchanged.
+
+### Changed
+
+* `data/4-john.json`: John 1:35, 4:12, 4:14, 4:36, 5:2, 5:13, 6:10, 6:64, 7:23, 7:41, 8:14, 10:12,
+  10:38, 11:20, 11:45, 12:4, 12:20, 15:16, 17:6, 18:1, 18:4, 19:23, 20:19, 20:26, 21:6 and 21:17
+  take the maintainer's ruled splits. Phrases whose word range moved start with fresh memory state;
+  the rest keep theirs.
+
 ## [0.1.60] - 2026-12-11
 
 PATCH: maintainer-ruled phrase splits for eight John verses.

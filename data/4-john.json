@@ -704,8 +704,7 @@
       "chapter": 1,
       "verse": 35,
       "phraseWordCounts": [
-        4,
-        7
+        11
       ],
       "annotations": [],
       "ftvWordCount": 1,
@@ -2295,8 +2294,7 @@
       "verse": 12,
       "phraseWordCounts": [
         7,
-        5,
-        5,
+        10,
         8
       ],
       "annotations": [
@@ -2331,9 +2329,11 @@
       "chapter": 4,
       "verse": 14,
       "phraseWordCounts": [
-        14,
+        11,
+        3,
         8,
-        13
+        8,
+        5
       ],
       "annotations": [
         {
@@ -2700,8 +2700,7 @@
       "chapter": 4,
       "verse": 36,
       "phraseWordCounts": [
-        6,
-        6,
+        12,
         12
       ],
       "annotations": [
@@ -3084,8 +3083,7 @@
       "verse": 2,
       "phraseWordCounts": [
         11,
-        6,
-        3
+        9
       ],
       "annotations": [
         {
@@ -3338,8 +3336,7 @@
       "verse": 13,
       "phraseWordCounts": [
         12,
-        4,
-        6
+        10
       ],
       "annotations": [
         {
@@ -4068,9 +4065,11 @@
       "chapter": 6,
       "verse": 10,
       "phraseWordCounts": [
+        3,
+        5,
         8,
-        8,
-        10
+        5,
+        5
       ],
       "annotations": [
         {
@@ -4944,7 +4943,8 @@
       "verse": 64,
       "phraseWordCounts": [
         10,
-        13,
+        6,
+        7,
         5
       ],
       "annotations": [],
@@ -5400,7 +5400,8 @@
       "phraseWordCounts": [
         8,
         10,
-        15
+        5,
+        10
       ],
       "annotations": [
         {
@@ -5695,8 +5696,10 @@
       "chapter": 7,
       "verse": 41,
       "phraseWordCounts": [
-        6,
-        10
+        2,
+        4,
+        3,
+        7
       ],
       "annotations": [],
       "ftvWordCount": 3,
@@ -6144,7 +6147,8 @@
       "verse": 14,
       "phraseWordCounts": [
         6,
-        11,
+        7,
+        4,
         12,
         14
       ],
@@ -7774,8 +7778,8 @@
       "chapter": 10,
       "verse": 12,
       "phraseWordCounts": [
-        9,
-        7,
+        3,
+        13,
         10,
         9
       ],
@@ -8251,7 +8255,8 @@
         4,
         6,
         3,
-        16
+        12,
+        4
       ],
       "annotations": [],
       "ftvWordCount": 3,
@@ -8624,7 +8629,8 @@
       "chapter": 11,
       "verse": 20,
       "phraseWordCounts": [
-        11,
+        2,
+        9,
         4,
         7
       ],
@@ -9028,8 +9034,7 @@
       "chapter": 11,
       "verse": 45,
       "phraseWordCounts": [
-        10,
-        7,
+        17,
         3
       ],
       "annotations": [],
@@ -9295,8 +9300,7 @@
       "chapter": 12,
       "verse": 4,
       "phraseWordCounts": [
-        5,
-        4,
+        9,
         5
       ],
       "annotations": [],
@@ -9573,8 +9577,7 @@
       "chapter": 12,
       "verse": 20,
       "phraseWordCounts": [
-        5,
-        10
+        15
       ],
       "annotations": [],
       "ftvWordCount": 4,
@@ -11494,10 +11497,12 @@
       "chapter": 15,
       "verse": 16,
       "phraseWordCounts": [
-        12,
+        5,
+        7,
         7,
         6,
-        13
+        9,
+        4
       ],
       "annotations": [
         {
@@ -12348,7 +12353,8 @@
       "chapter": 17,
       "verse": 6,
       "phraseWordCounts": [
-        17,
+        5,
+        12,
         8,
         6
       ],
@@ -12666,8 +12672,7 @@
       "phraseWordCounts": [
         6,
         10,
-        5,
-        6
+        11
       ],
       "annotations": [
         {
@@ -12734,8 +12739,10 @@
       "chapter": 18,
       "verse": 4,
       "phraseWordCounts": [
-        10,
-        10
+        2,
+        8,
+        6,
+        4
       ],
       "annotations": [
         {
@@ -13793,8 +13800,8 @@
       "verse": 23,
       "phraseWordCounts": [
         8,
-        7,
-        9,
+        12,
+        4,
         6,
         7
       ],
@@ -14571,11 +14578,11 @@
       "chapter": 20,
       "verse": 19,
       "phraseWordCounts": [
-        13,
-        10,
-        5,
+        6,
         7,
-        8
+        15,
+        11,
+        4
       ],
       "annotations": [
         {
@@ -14712,10 +14719,10 @@
       "chapter": 20,
       "verse": 26,
       "phraseWordCounts": [
+        9,
+        4,
         13,
-        6,
-        5,
-        5
+        3
       ],
       "annotations": [
         {
@@ -14913,9 +14920,10 @@
       "verse": 6,
       "phraseWordCounts": [
         5,
-        15,
-        3,
-        16
+        10,
+        5,
+        13,
+        6
       ],
       "annotations": [
         {
@@ -15155,10 +15163,15 @@
       "chapter": 21,
       "verse": 17,
       "phraseWordCounts": [
-        15,
-        15,
-        16,
-        7
+        7,
+        8,
+        11,
+        4,
+        5,
+        5,
+        6,
+        4,
+        3
       ],
       "annotations": [
         {
