@@ -613,8 +613,9 @@ async function mergeAwaiting(
 }
 
 function latestEventId(db: DB, userId: string, materialId: string): string | null {
+  // Match replay order and keep the internal row id off the wire.
   const latest = db
-    .select({ id: schema.reviewEvents.id })
+    .select({ clientEventId: schema.reviewEvents.clientEventId })
     .from(schema.reviewEvents)
     .where(
       and(
@@ -622,10 +623,10 @@ function latestEventId(db: DB, userId: string, materialId: string): string | nul
         eq(schema.reviewEvents.materialId, materialId),
       ),
     )
-    .orderBy(desc(schema.reviewEvents.timestampSecs), desc(schema.reviewEvents.id))
+    .orderBy(desc(schema.reviewEvents.timestampSecs), desc(schema.reviewEvents.clientEventId))
     .limit(1)
     .get();
-  return latest?.id ?? null;
+  return latest?.clientEventId ?? null;
 }
 
 /** A well-formed upload, its position in the request, and its ids. */

@@ -297,6 +297,25 @@ describe('sync routes', () => {
     expect(afterSecond).toEqual(afterFirst);
   });
 
+  it('breaks lastEventId ties by client event id, not the internal row id', async () => {
+    const test = createTestApp();
+    cleanup = test.cleanup;
+    const { cookie, userId } = await enroll(test, 'alice@example.com');
+    const row = { userId, materialId: MATERIAL_ID, createdAt: 1_700_000_000 };
+    test.db
+      .insert(reviewEvents)
+      .values([
+        { ...row, ...event({ clientEventId: 'a' }), id: 'row-2' },
+        { ...row, ...event({ clientEventId: 'b' }), id: 'row-1' },
+      ])
+      .run();
+
+    const res = await test.app.request(`/api/sync/${MATERIAL_ID}/state`, { headers: { cookie } });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as StateResponse;
+    expect(body.lastEventId).toBe('b');
+  });
+
   it('returns the chronologically latest lastEventId, even for older batches', async () => {
     const test = createTestApp();
     cleanup = test.cleanup;
@@ -316,7 +335,7 @@ describe('sync routes', () => {
     expect(firstRes.status).toBe(200);
     const firstBody = (await firstRes.json()) as UploadResponse;
     const newerId = firstBody.lastEventId;
-    expect(newerId).not.toBeNull();
+    expect(newerId).toBe(newer.clientEventId);
 
     const secondRes = await test.app.request(`/api/sync/${MATERIAL_ID}/events`, {
       method: 'POST',
