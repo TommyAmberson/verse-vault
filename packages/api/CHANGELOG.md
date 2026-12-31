@@ -10,6 +10,11 @@ Released via `.github/workflows/deploy-api.yml` (rsync to VPS, atomic symlink-fl
 
 ## [Unreleased]
 
+### Fixed
+
+* Importing the same review history into two accounts no longer fails when the event IDs match.
+  Reviews still count only once per account and material.
+
 ## [0.1.61] - 2026-12-11
 
 PATCH: maintainer-ruled phrase splits for 26 more John verses.

@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import type { DB, Tx } from '../db/client.js';
@@ -82,12 +84,10 @@ export function existingEventIds(
   return seen;
 }
 
-/** Chunked append of `review_events`. The row `id` is the
- *  `clientEventId` (stable + unique), and `createdAt` is the event's own
- *  timestamp — same convention across the online, sync, import, and
- *  pending-promotion write paths. Callers are responsible for dedup (see
- *  `existingEventIds`), unless `ignoreDuplicates` says an id already in
- *  the log means the event already applied. */
+/** Chunked append of `review_events`. A clientEventId is unique only
+ *  within a user and material, so each row needs its own global id.
+ *  Callers deduplicate via `existingEventIds` unless `ignoreDuplicates`
+ *  leaves that to the scoped unique index. */
 export function writeReviewEvents(
   tx: Tx,
   events: ReviewEventInput[],
@@ -100,7 +100,7 @@ export function writeReviewEvents(
       .insert(schema.reviewEvents)
       .values(
         slice.map((e) => ({
-          id: e.clientEventId,
+          id: randomUUID(),
           userId: e.userId,
           materialId: e.materialId,
           snapshotVersion: e.snapshotVersion,

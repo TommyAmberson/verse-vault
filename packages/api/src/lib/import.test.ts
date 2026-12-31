@@ -22,8 +22,9 @@ const NOW = 1_700_000_000;
 async function pickAnyCard(
   engines: EngineStore,
   userId: string,
+  materialId = MATERIAL_ID,
 ): Promise<{ cardId: number; ref: CardRef; verseId: number }> {
-  using loaded = await engines.load({ userId, materialId: MATERIAL_ID });
+  using loaded = await engines.load({ userId, materialId });
   const index = buildCardRefIndex(loaded.engine);
   const [cardId, ref] = index.byCardId.entries().next().value!;
   const verseId = 'verseId' in ref ? ref.verseId : 0;
@@ -186,6 +187,74 @@ describe('applyAccountImport', () => {
       }
     } finally {
       dstCleanup();
+    }
+  });
+
+  it('imports the same export into two accounts in one database', async () => {
+    const test = createTestDb();
+    cleanup = test.cleanup;
+    seedUserWithFixture({ db: test.db, userId: 'u1', materialId: MATERIAL_ID });
+    createTestUser(test.db, 'u2');
+    const engines = new EngineStore(test.db);
+    try {
+      const payload = await buildAccountExport(test.db, engines, 'u1', NOW);
+      const { ref } = await pickAnyCard(engines, 'u1');
+      const events = payload.materials[0]!.reviewEvents;
+      events.push({ clientEventId: 'shared', timestampSecs: NOW, cardRef: ref, grade: 3 });
+
+      for (const userId of ['u1', 'u2']) {
+        const result = await applyAccountImport(test.db, engines, userId, payload, NOW);
+        expect(result).toMatchObject({ eventsInserted: 1, eventsSkipped: 0 });
+      }
+      for (const userId of ['u1', 'u2']) {
+        const exported = await buildAccountExport(test.db, engines, userId, NOW);
+        expect(exported.materials[0]!.reviewEvents).toEqual(events);
+      }
+      const retry = await applyAccountImport(test.db, engines, 'u2', payload, NOW);
+      expect(retry).toMatchObject({ eventsInserted: 0, eventsSkipped: 1 });
+    } finally {
+      engines.clear();
+    }
+  });
+
+  it('can reuse a legacy review id in another material', async () => {
+    const test = createTestDb();
+    cleanup = test.cleanup;
+    const userId = 'u1';
+    seedUserWithFixture({ db: test.db, userId, materialId: MATERIAL_ID });
+    seedUserWithFixture({ db: test.db, userId, materialId: 'nkjv-john', createUser: false });
+    const engines = new EngineStore(test.db);
+    try {
+      const { cardId } = await pickAnyCard(engines, userId);
+      const legacy = {
+        id: 'legacy',
+        clientEventId: 'legacy',
+        userId,
+        materialId: MATERIAL_ID,
+        snapshotVersion: 1,
+        timestampSecs: NOW,
+        cardId,
+        grade: 3,
+        createdAt: NOW,
+      };
+      test.db.insert(schema.reviewEvents).values(legacy).run();
+      const payload = await buildAccountExport(test.db, engines, userId, NOW);
+      const other = payload.materials.find((m) => m.materialId === 'nkjv-john')!;
+      const { ref } = await pickAnyCard(engines, userId, other.materialId);
+      other.reviewEvents.push({
+        clientEventId: legacy.clientEventId,
+        timestampSecs: NOW,
+        cardRef: ref,
+        grade: 3,
+      });
+
+      const result = await applyAccountImport(test.db, engines, userId, payload, NOW);
+      expect(result).toMatchObject({ eventsInserted: 1, eventsSkipped: 1 });
+      const rows = test.db.select().from(schema.reviewEvents).all();
+      expect(rows).toHaveLength(2);
+      expect(rows).toContainEqual(legacy);
+    } finally {
+      engines.clear();
     }
   });
 
